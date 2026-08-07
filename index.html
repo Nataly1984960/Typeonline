@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#166534">
+  <meta name="description" content="Детская игра для тренировки печати на русском и английском языках">
+  <title>Спасательная экспедиция</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="background" aria-hidden="true">
+    <span class="cloud cloud-one">☁</span><span class="cloud cloud-two">☁</span>
+    <span class="spark spark-one">✦</span><span class="spark spark-two">✦</span>
+  </div>
+
+  <div id="app" class="app">
+    <header class="topbar">
+      <button id="homeButton" class="icon-button hidden" type="button" aria-label="На главный экран" title="На главный экран">⌂</button>
+      <a class="brand" href="#home" data-nav="home" aria-label="Спасательная экспедиция — на главную">
+        <span aria-hidden="true">🧭</span><span>Спасательная экспедиция</span>
+      </a>
+      <div class="top-actions">
+        <button id="soundButton" class="icon-button" type="button" aria-label="Выключить звуки" title="Звуки">🔊</button>
+        <button id="settingsButton" class="icon-button" type="button" aria-label="Открыть настройки" title="Настройки">⚙</button>
+      </div>
+    </header>
+
+    <main id="mainContent">
+      <section id="homeScreen" class="screen active hero-screen" data-screen="home">
+        <div class="hero-copy">
+          <p class="eyebrow">Образовательная игра</p>
+          <h1>Спасательная<br><span>экспедиция</span></h1>
+          <p class="hero-subtitle">Печатай слова, исследуй удивительные места и помогай животным!</p>
+          <div class="hero-actions">
+            <button id="startButton" class="button button-primary button-large" type="button">Начать экспедицию <span aria-hidden="true">→</span></button>
+            <button id="collectionButton" class="button button-secondary" type="button"><span aria-hidden="true">🏅</span> Моя коллекция</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Проводник Роби готов к экспедиции">
+          <div class="sun" aria-hidden="true">☀</div>
+          <div class="island">
+            <span class="tree">🌳</span><span class="guide">🧑‍🚀</span><span class="fox">🦊</span>
+          </div>
+          <div class="speech-bubble">Привет! Я Роби.<br>Отправимся спасать друзей?</div>
+        </div>
+      </section>
+
+      <section id="languageScreen" class="screen content-screen" data-screen="language">
+        <div class="section-heading">
+          <button class="back-button" type="button" data-back="home">← Назад</button>
+          <p class="eyebrow">Шаг 1 из 2</p>
+          <h2>На каком языке играем?</h2>
+          <p>В одном путешествии будут слова только на выбранном языке.</p>
+        </div>
+        <div class="choice-grid language-grid">
+          <button class="language-card" type="button" data-language="ru">
+            <span class="language-icon ru-icon">АБВ</span>
+            <strong>Русский</strong><small>Тренируем русские слова</small>
+          </button>
+          <button class="language-card" type="button" data-language="en">
+            <span class="language-icon en-icon">ABC</span>
+            <strong>English</strong><small>Учимся печатать по-английски</small>
+          </button>
+        </div>
+      </section>
+
+      <section id="mapScreen" class="screen content-screen" data-screen="map">
+        <div class="section-heading map-heading">
+          <button class="back-button" type="button" data-back="language">← Язык</button>
+          <div><p class="eyebrow">Шаг 2 из 2 · <span id="selectedLanguageLabel">Русский</span></p><h2>Выбери место экспедиции</h2></div>
+        </div>
+        <div id="locationGrid" class="location-grid"></div>
+      </section>
+
+      <section id="briefingScreen" class="screen content-screen" data-screen="briefing">
+        <button class="back-button" type="button" data-back="map">← К карте</button>
+        <div class="briefing-layout">
+          <div id="briefingArt" class="briefing-art"></div>
+          <div class="briefing-copy">
+            <p class="eyebrow">Подготовка к спасению</p>
+            <h2 id="briefingTitle">Лесная экспедиция</h2>
+            <p id="briefingMission" class="mission"></p>
+            <div class="instructions">
+              <span aria-hidden="true">⌨️</span>
+              <p>Напечатай слово, которое видишь на экране. Ошибиться не страшно — исправь букву и продолжай!</p>
+            </div>
+            <fieldset class="difficulty-picker">
+              <legend>Выбери сложность</legend>
+              <label><input type="radio" name="difficulty" value="easy"><span><strong>Легко</strong><small>8 коротких слов · без таймера</small></span></label>
+              <label><input type="radio" name="difficulty" value="normal"><span><strong>Обычно</strong><small>10 разных слов · время без ограничения</small></span></label>
+              <label><input type="radio" name="difficulty" value="challenge"><span><strong>Испытание</strong><small>12 слов · мягкий таймер</small></span></label>
+            </fieldset>
+            <button id="beginMissionButton" class="button button-primary button-large" type="button">Начать спасение 🚀</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="gameScreen" class="screen game-screen" data-screen="game">
+        <div class="game-header">
+          <div><p id="gameLocation" class="eyebrow"></p><h2 id="gameMission"></h2></div>
+          <div class="game-header-actions">
+            <span id="languageBadge" class="badge">РУ</span>
+            <button id="pauseButton" class="button button-small button-secondary" type="button">Ⅱ Пауза</button>
+          </div>
+        </div>
+        <div class="rescue-track" aria-label="Путь спасателя к животному">
+          <div class="track-line"><div id="trackFill" class="track-fill"></div></div>
+          <span id="guideMarker" class="track-guide" aria-hidden="true">🧑‍🚀</span>
+          <span id="animalMarker" class="track-animal" aria-hidden="true"></span>
+          <span class="track-start">Старт</span><span class="track-finish">Помощь рядом!</span>
+        </div>
+        <div class="game-card">
+          <div class="round-meta"><span id="wordCounter">Слово 1 из 8</span><span id="timerDisplay">Время 00:00</span></div>
+          <div id="wordDisplay" class="word-display" aria-label="Текущее слово"></div>
+          <label class="sr-only" for="typingInput">Напечатай показанное слово</label>
+          <input id="typingInput" class="typing-input" type="text" inputmode="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Печатай здесь…">
+          <div class="input-actions">
+            <button id="hintButton" class="text-button" type="button">💡 Подсказка</button>
+            <span id="errorDisplay">Ошибки: 0</span>
+          </div>
+          <p id="feedback" class="feedback" aria-live="polite">Начинай печатать — у тебя всё получится!</p>
+          <div class="progress-row"><div class="progress-bar" role="progressbar" aria-label="Прогресс уровня" aria-valuemin="0" aria-valuemax="100"><div id="progressFill"></div></div><strong id="progressText">0%</strong></div>
+        </div>
+      </section>
+
+      <section id="resultScreen" class="screen content-screen result-screen" data-screen="result">
+        <div id="confetti" class="confetti" aria-hidden="true"></div>
+        <p class="eyebrow">Миссия выполнена!</p>
+        <div id="resultAnimal" class="result-animal"></div>
+        <h2>Спасательная операция завершена!</h2>
+        <p id="resultMessage" class="result-message"></p>
+        <div id="resultStars" class="result-stars" aria-label="Полученные звёзды"></div>
+        <div class="stats-grid">
+          <div><strong id="statWords">0</strong><span>слов</span></div>
+          <div><strong id="statAccuracy">0%</strong><span>точность</span></div>
+          <div><strong id="statTime">00:00</strong><span>время</span></div>
+          <div><strong id="statErrors">0</strong><span>ошибок</span></div>
+        </div>
+        <div class="result-actions">
+          <button id="retryButton" class="button button-secondary" type="button">↻ Ещё раз</button>
+          <button id="mapButton" class="button button-primary" type="button">Другая локация</button>
+          <button id="resultCollectionButton" class="button button-secondary" type="button">🏅 Коллекция</button>
+        </div>
+      </section>
+
+      <section id="collectionScreen" class="screen content-screen" data-screen="collection">
+        <div class="section-heading map-heading"><button class="back-button" type="button" data-back="home">← Назад</button><div><p class="eyebrow">Твои открытия</p><h2>Моя коллекция друзей</h2><p id="collectionSummary"></p></div></div>
+        <div id="collectionGrid" class="collection-grid"></div>
+      </section>
+
+      <section id="settingsScreen" class="screen content-screen settings-screen" data-screen="settings">
+        <div class="section-heading"><button id="settingsBackButton" class="back-button" type="button">← Назад</button><p class="eyebrow">Настройки</p><h2>Сделай игру удобной</h2></div>
+        <div class="settings-card">
+          <label class="toggle-row"><span><strong>Звуковые эффекты</strong><small>Сигналы правильных слов и кнопок</small></span><input id="soundSetting" type="checkbox" role="switch"></label>
+          <label class="toggle-row"><span><strong>Фоновая музыка</strong><small>Тихая мелодия во время игры</small></span><input id="musicSetting" type="checkbox" role="switch"></label>
+          <label class="toggle-row"><span><strong>Меньше анимации</strong><small>Отключает активные движения</small></span><input id="motionSetting" type="checkbox" role="switch"></label>
+          <label class="select-row"><span><strong>Сложность по умолчанию</strong></span><select id="difficultySetting"><option value="easy">Легко</option><option value="normal">Обычно</option><option value="challenge">Испытание</option></select></label>
+          <div class="danger-zone"><div><strong>Начать сначала</strong><small>Удалить животных и лучшие результаты</small></div><button id="resetButton" class="button button-danger" type="button">Сбросить прогресс</button></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="presentation">
+    <section id="pauseModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+      <span class="modal-icon" aria-hidden="true">⏸</span><h2 id="pauseTitle">Экспедиция на паузе</h2><p>Отдохни немного. Таймер остановлен.</p>
+      <button id="resumeButton" class="button button-primary" type="button">Продолжить</button>
+      <button id="restartButton" class="button button-secondary" type="button">Начать заново</button>
+      <button id="leaveButton" class="text-button" type="button">Вернуться к карте</button>
+    </section>
+    <section id="confirmModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <span class="modal-icon" aria-hidden="true">🧭</span><h2 id="confirmTitle">Сбросить весь прогресс?</h2><p id="confirmText">Все спасённые животные и результаты будут удалены.</p>
+      <div class="modal-actions"><button id="cancelConfirmButton" class="button button-secondary" type="button">Отмена</button><button id="acceptConfirmButton" class="button button-danger" type="button">Сбросить</button></div>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
